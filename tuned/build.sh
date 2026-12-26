@@ -37,6 +37,7 @@ gpu_tuned_verify_build_info_json "${TORCH_CUDA_SO}" "variant=${GPU_TUNED_VARIANT
 echo "Installing torchvision's runtime requirements (numpy, pillow) for the tests"
 pip install numpy "pillow>=5.3.0,!=8.3.*"
 gpu_tuned_install_setuptools || exit 1
+gpu_tuned_check_zbrad_builds "${VENV_DIR}" "${GPU_TUNED_VARIANT}" <(echo "torch @ ${GPU_TUNED_TORCH_WHEEL_URL}") || exit 1
 
 echo ""
 bash "${REPO_ROOT}/tuned/wheel.sh" "${GPU_TUNED_VARIANT}"
