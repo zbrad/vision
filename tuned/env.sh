@@ -32,7 +32,7 @@ source "${GPU_TUNED_DATA_DIR}/devices/${GPU_TUNED_ARG_VARIANT}.conf" || return 1
 export GPU_TUNED_VARIANT GPU_TUNED_PLATFORM GPU_TUNED_CUDA_ARCH GPU_TUNED_HW_LABEL
 
 # shellcheck source=common.sh
-# Vendored from https://github.com/zbrad/tuned-common (see sync-common.sh).
+# Vendored from https://github.com/zbrad/tuned-common (tools/vendor.py; recorded in tuned/vendor.json).
 source "${GPU_TUNED_SELF_DIR}/common.sh" || return 1 2>/dev/null || exit 1
 
 # Fail loudly if this script runs on the wrong host, rather than producing a wrong-architecture wheel.
